@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop — Kawaii Wonders ✨</title>
+  <meta name="description" content="Browse our full collection of cute Korean and Japanese merchandise — stationery, bags, mugs, plushies and more at Kawaii Wonders."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">Kawaii Wonders <span>✨</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="contact.html">Hampers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="cart-btn" id="cartBtn" aria-label="Shopping cart">
+          🛒
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <ul class="mobile-menu" id="mobileMenu" style="display:none;">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="shop.html">🛍️ Shop</a></li>
+      <li><a href="contact.html">🎁 Hampers</a></li>
+      <li><a href="contact.html">✉️ Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <strong>Shop</strong>
+    </div>
+    <h1>🛍️ Kawaii Shop</h1>
+    <p>Discover 200+ adorable products imported from Korea &amp; Japan</p>
+  </div>
+</section>
+
+<!-- SHOP LAYOUT -->
+<div class="container">
+  <div class="shop-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <!-- Categories -->
+      <div class="sidebar-card">
+        <h3>🗂️ Categories</h3>
+        <ul class="filter-list">
+          <li>
+            <label><input type="checkbox" id="cat-all" checked/> All Products</label>
+            <span class="filter-count">98</span>
+          </li>
+          <li>
+            <label><input type="checkbox" id="cat-stat"/> Stationery</label>
+            <span class="filter-count">34</span>
+          </li>
+          <li>
+            <label><input type="checkbox" id="cat-bags"/> Bags & Totes</label>
+            <span class="filter-count">18</span>
+          </li>
+          <li>
+            <label><input type="checkbox" id="cat-mugs"/> Mugs & Drinkware</label>
+            <span class="filter-count">22</span>
+          </li>
+          <li>
+            <label><input type="checkbox" id="cat-plush"/> Plushies</label>
+            <span class="filter-count">16</span>
+          </li>
+          <li>
+            <label><input type="checkbox" id="cat-lamp"/> Decor & Lamps</label>
+            <span class="filter-count">8</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Price Range -->
+      <div class="sidebar-card">
+        <h3>💰 Price Range</h3>
+        <div class="price-range-wrap">
+          <input type="range" id="priceRange" min="0" max="2000" value="2000"
+            oninput="document.getElementById('priceMax').textContent='₹'+this.value"/>
+          <div class="price-labels">
+            <span>₹0</span>
+            <span id="priceMax">₹2000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sort by Rating -->
+      <div class="sidebar-card">
+        <h3>⭐ Min. Rating</h3>
+        <ul class="filter-list">
+          <li><label><input type="radio" name="rating" checked/> All Ratings</label></li>
+          <li><label><input type="radio" name="rating"/> ★★★★★ (5)</label></li>
+          <li><label><input type="radio" name="rating"/> ★★★★☆ (4+)</label></li>
+          <li><label><input type="radio" name="rating"/> ★★★☆☆ (3+)</label></li>
+        </ul>
+      </div>
+
+      <button class="clear-filters-btn">✖ Clear All Filters</button>
+    </aside>
+
+    <!-- ── PRODUCTS GRID ── -->
+    <div>
+      <div class="shop-controls">
+        <p class="shop-count">Showing <strong>10</strong> of 98 products</p>
+        <select class="sort-select" aria-label="Sort products">
+          <option>Sort by: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+          <option>Best Sellers</option>
+          <option>Top Rated</option>
+        </select>
+      </div>
+
+      <div class="shop-grid">
+
+        <!-- 1. Kawaii Backpack -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge">🔥 Hot</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_kawaii_backpack.png" alt="Kawaii Bear Backpack" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Kawaii Bear Mini Backpack</div>
+            <div class="product-sub">Lilac · Korean Brand</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(82)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹1,499 <span class="original">₹1,999</span></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Bear Backpack')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Happy Highlighters -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge new">✨ New</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_highlighters.png" alt="Happy Highlighters Set" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Happy Highlighters Set of 6</div>
+            <div class="product-sub">Pastel Markers · Kawaii Edition</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(155)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹449</div>
+              <button class="add-to-cart" onclick="addToCart(this,'Highlighter Set')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Cloud Ceramic Mug -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge sale">💜 Sale</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_ceramic_mug.png" alt="Happy Cloud Ceramic Mug" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Happy Cloud Ceramic Mug</div>
+            <div class="product-sub">350ml · Blue Glaze</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(73)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹649 <span class="original">₹899</span></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Cloud Mug')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Sweet Bunny Water Bottle -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_water_bottle.png" alt="Sweet Bunny Bottle" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Sweet Bunny Water Bottle</div>
+            <div class="product-sub">500ml · Stainless Steel · Pink</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(128)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹999 <span class="original">₹1,499</span></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Bunny Bottle')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Washi Tape Set -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge new">✨ New</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_washi_tape.png" alt="Bunny Magic Washi Tape" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Bunny Magic Washi Tape Set</div>
+            <div class="product-sub">8 Rolls · Pastel Patterns</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(61)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹549</div>
+              <button class="add-to-cart" onclick="addToCart(this,'Washi Tape Set')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Gift Hamper -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge">🎁 Special</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_gift_hamper.png" alt="Kawaii Gift Hamper" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Kawaii Sweet Gift Hamper</div>
+            <div class="product-sub">Curated · Custom Names Available</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(43)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹2,499</div>
+              <button class="add-to-cart" onclick="addToCart(this,'Gift Hamper')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Notebook -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge new">✨ New</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_notebook.png" alt="My Sweet Notes Notebook" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">My Sweet Notes Notebook</div>
+            <div class="product-sub">A5 · 160 Pages · Gold Spiral</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(97)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹399</div>
+              <button class="add-to-cart" onclick="addToCart(this,'Sweet Notebook')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Cat Pen Set -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_pen_set.png" alt="Kawaii Cat Gel Pen Set" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Kawaii Cat Gel Pen Set</div>
+            <div class="product-sub">10 Pens · Cat Ear Toppers</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(188)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹599</div>
+              <button class="add-to-cart" onclick="addToCart(this,'Cat Pen Set')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Character Erasers -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge sale">💜 Sale</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_eraser_set.png" alt="Kawaii Character Erasers" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Kawaii Character Eraser Set</div>
+            <div class="product-sub">Set of 5 · Japanese Import</div>
+            <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(94)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹349 <span class="original">₹499</span></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Eraser Set')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Night Lamp -->
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <span class="product-badge">🔥 Hot</span>
+            <button class="product-wishlist" aria-label="Wishlist">🤍</button>
+            <img src="images/product_night_lamp.png" alt="Bunny Mushroom Night Lamp" loading="lazy"/>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Bunny Mushroom Night Lamp</div>
+            <div class="product-sub">LED · USB-C Rechargeable</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(67)</span></div>
+            <div class="product-footer">
+              <div class="product-price">₹799 <span class="original">₹1,199</span></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Night Lamp')">🛒 Add</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /shop-grid -->
+
+      <!-- Load More -->
+      <div style="text-align:center; margin-top:44px;">
+        <button class="btn btn-secondary" onclick="this.textContent='Loading... ⏳'; setTimeout(()=>this.textContent='Load More ✨',1600)">
+          Load More ✨
+        </button>
+      </div>
+    </div><!-- /products -->
+  </div><!-- /shop-layout -->
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Kawaii Wonders ✨</div>
+        <p class="footer-desc">Your favourite destination for cute Korean and Japanese merchandise — delivered with love!</p>
+        <div class="footer-socials">
+          <div class="footer-social-btn">📸</div>
+          <div class="footer-social-btn">💬</div>
+          <div class="footer-social-btn">📌</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="contact.html">Gift Hampers</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="shop.html">Drinkware</a></li>
+          <li><a href="shop.html">Stationery</a></li>
+          <li><a href="shop.html">Plushies</a></li>
+          <li><a href="shop.html">Bags</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span class="footer-pink">Kawaii Wonders</span>. Made with 💕</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toastMessage">Added to cart!</span>
+</div>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>
